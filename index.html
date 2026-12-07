@@ -1,0 +1,822 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080d1c">
+  <meta name="description" content="ANNI — founder, dreamer, and always somewhere between dusk and dawn. Find my Discord status and what I'm listening to.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ANNI · Founder">
+  <meta property="og:description" content="A little corner of the internet. Live Discord presence and music.">
+  <meta property="og:image" content="assets/poster.webp">
+  <title>ANNI · Founder</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='28' fill='%23080d1c'/%3E%3Ctext x='50' y='72' text-anchor='middle' font-size='72' fill='%237be7ff'%3E%E2%98%84%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Zen+Dots&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/poster.webp">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080d1c;
+      --surface: rgba(14, 22, 43, .78);
+      --surface-strong: rgba(12, 19, 38, .92);
+      --line: rgba(177, 205, 255, .15);
+      --text: #f4f7ff;
+      --muted: #a9b5cf;
+      --cyan: #7be7ff;
+      --blue: #7aa8ff;
+      --violet: #a78bfa;
+      --pink: #ff8fc0;
+      --radius-xl: 28px;
+      --shadow: 0 24px 80px rgba(0, 0, 0, .35);
+      --content: 1160px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; overflow-x: clip; }
+    body {
+      min-width: 320px;
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Space Grotesk", "Segoe UI", sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    ::selection { background: rgba(123, 231, 255, .3); }
+    a { color: inherit; }
+    button { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 3px solid var(--cyan); outline-offset: 4px; }
+
+    .skip-link {
+      position: fixed; z-index: 30; top: 12px; left: 12px;
+      padding: 10px 16px; border-radius: 999px; color: #07101f;
+      background: var(--cyan); font-weight: 700; transform: translateY(-150%);
+    }
+    .skip-link:focus { transform: translateY(0); }
+
+    .backdrop { position: fixed; inset: 0; z-index: -3; overflow: hidden; background: #091126; }
+    .backdrop::before {
+      content: ""; position: absolute; inset: -28px;
+      background: url("assets/poster.webp") center 42% / cover no-repeat;
+      filter: blur(11px) saturate(1.18); opacity: .3; transform: scale(1.04);
+    }
+    .backdrop::after {
+      content: ""; position: absolute; inset: 0;
+      background:
+        linear-gradient(180deg, rgba(5, 9, 22, .58), rgba(5, 9, 22, .82) 48%, #080d1c 100%),
+        radial-gradient(ellipse at 78% 14%, rgba(91, 90, 220, .3), transparent 42%),
+        radial-gradient(ellipse at 16% 60%, rgba(42, 174, 214, .15), transparent 35%);
+    }
+    .backdrop video {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; opacity: .25; filter: saturate(1.15) brightness(.8);
+    }
+    .stars {
+      position: fixed; inset: 0; z-index: -2; pointer-events: none; opacity: .42;
+      background-image:
+        radial-gradient(1px 1px at 12% 18%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 72% 9%, #fff, transparent),
+        radial-gradient(1px 1px at 88% 42%, #fff, transparent),
+        radial-gradient(1px 1px at 34% 62%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 7% 79%, #fff, transparent),
+        radial-gradient(1px 1px at 56% 87%, #fff, transparent);
+    }
+    .ambient {
+      position: fixed; z-index: -1; width: 360px; height: 360px; border-radius: 50%;
+      filter: blur(90px); opacity: .16; pointer-events: none;
+      background: #6957ff; top: 18%; right: -160px;
+    }
+    .ambient.two { width: 300px; height: 300px; top: 66%; left: -160px; background: #2dd4ff; }
+
+    .progress { position: fixed; z-index: 25; top: 0; left: 0; height: 3px; width: 0; background: linear-gradient(90deg, var(--cyan), var(--violet), var(--pink)); box-shadow: 0 0 16px rgba(123, 231, 255, .5); }
+    .wrap { width: min(calc(100% - 48px), var(--content)); margin-inline: auto; }
+
+    .header {
+      position: relative; z-index: 10; display: flex; align-items: center; justify-content: space-between;
+      min-height: 88px; gap: 24px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 11px; color: var(--text); text-decoration: none; font-weight: 700; letter-spacing: .12em; }
+    .brand-mark {
+      display: grid; place-items: center; width: 39px; height: 39px; border-radius: 13px;
+      color: var(--cyan); background: rgba(123, 231, 255, .1); border: 1px solid rgba(123, 231, 255, .25);
+      box-shadow: inset 0 0 18px rgba(123, 231, 255, .08); font-size: 21px;
+    }
+    .nav { display: flex; align-items: center; gap: clamp(16px, 3vw, 34px); }
+    .nav a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600; transition: color .2s ease; }
+    .nav a:hover { color: var(--cyan); }
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+    .sound-button {
+      display: inline-grid; place-items: center; width: 42px; height: 42px; border-radius: 50%;
+      color: var(--text); border: 1px solid var(--line); background: rgba(10, 18, 36, .68);
+      cursor: pointer; backdrop-filter: blur(12px); transition: transform .2s ease, border-color .2s ease;
+    }
+    .sound-button:hover { transform: translateY(-2px); border-color: rgba(123, 231, 255, .55); }
+
+    .hero {
+      min-height: min(780px, calc(100svh - 88px)); display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(330px, .82fr);
+      align-items: center; gap: clamp(42px, 7vw, 96px); padding-block: 54px 94px;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px; padding: 7px 13px;
+      border: 1px solid rgba(123, 231, 255, .22); border-radius: 999px;
+      background: rgba(13, 29, 52, .58); color: #c9f5ff; font-size: 12px;
+      font-weight: 700; letter-spacing: .15em; text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 14px var(--cyan); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      margin: 25px 0 18px; font-family: "Zen Dots", "Space Grotesk", sans-serif;
+      font-size: clamp(54px, 9vw, 112px); font-weight: 400; line-height: .98; letter-spacing: -.045em;
+      background: linear-gradient(105deg, #fff 4%, #c8e8ff 43%, #a8a2ff 75%, #ffacd2 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      filter: drop-shadow(0 10px 34px rgba(80, 117, 255, .14));
+    }
+    .hero-lede { max-width: 540px; color: #d4def1; font-size: clamp(17px, 2vw, 21px); line-height: 1.7; margin-bottom: 0; }
+    .hero-lede strong { color: #fff; font-weight: 600; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      min-height: 48px; padding: 0 19px; border-radius: 999px; border: 1px solid transparent;
+      text-decoration: none; font-weight: 700; font-size: 14px; cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease, background .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button.primary { color: #06111f; background: linear-gradient(110deg, #a8f0ff, #a7b9ff 65%, #e0a8ff); box-shadow: 0 10px 28px rgba(92, 168, 255, .2); }
+    .button.primary:hover { box-shadow: 0 14px 34px rgba(92, 168, 255, .32); }
+    .button.secondary { color: var(--text); border-color: var(--line); background: rgba(13, 22, 43, .62); }
+    .button.secondary:hover { border-color: rgba(123, 231, 255, .5); }
+    .scroll-cue { display: flex; align-items: center; gap: 12px; margin-top: 48px; color: #98a8c8; font-size: 12px; letter-spacing: .13em; text-transform: uppercase; }
+    .scroll-cue span { width: 36px; height: 1px; background: linear-gradient(90deg, var(--cyan), transparent); }
+
+    .glass {
+      background: linear-gradient(145deg, rgba(20, 31, 57, .86), rgba(10, 17, 35, .8));
+      border: 1px solid var(--line); box-shadow: var(--shadow); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    }
+    .profile-card { position: relative; width: min(100%, 410px); justify-self: center; border-radius: var(--radius-xl); overflow: hidden; transform: rotate(1.2deg); }
+    .profile-card::before { content: ""; position: absolute; inset: -1px; pointer-events: none; border-radius: inherit; padding: 1px; background: linear-gradient(140deg, rgba(123, 231, 255, .55), transparent 35%, rgba(167, 139, 250, .35)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+    .profile-cover { height: 142px; position: relative; background: linear-gradient(135deg, rgba(18, 25, 55, .05), rgba(8, 13, 28, .65)), url("assets/poster.webp") center 47% / cover; }
+    .profile-cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 35%, rgba(10, 17, 35, .72)); }
+    .profile-inner { position: relative; padding: 0 26px 25px; }
+    .profile-avatar {
+      width: 102px; height: 102px; margin-top: -52px; position: relative; z-index: 1;
+      border-radius: 26px; object-fit: cover; border: 4px solid #111a31;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, .42); background: #25243c;
+    }
+    .profile-status-chip {
+      position: absolute; top: 13px; right: 0; display: inline-flex; align-items: center; gap: 8px;
+      color: #cbd7ed; background: rgba(8, 15, 31, .7); border: 1px solid var(--line);
+      padding: 7px 11px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    }
+    .status-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: #8793a8; box-shadow: 0 0 0 4px rgba(135, 147, 168, .12); }
+    .status-dot.online { background: #48dc8a; box-shadow: 0 0 0 4px rgba(72, 220, 138, .13), 0 0 12px rgba(72, 220, 138, .6); }
+    .status-dot.idle { background: #f5c45b; box-shadow: 0 0 0 4px rgba(245, 196, 91, .13); }
+    .status-dot.dnd { background: #ff6578; box-shadow: 0 0 0 4px rgba(255, 101, 120, .13); }
+    .profile-name-row { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; margin-top: 14px; }
+    .profile-name { font-family: "Zen Dots", sans-serif; font-size: 19px; letter-spacing: .03em; }
+    .clan-tag { padding: 3px 8px; border-radius: 7px; background: rgba(123, 231, 255, .1); color: var(--cyan); font-size: 12px; }
+    .profile-user { margin: 3px 0 0; color: #aab8d3; font-size: 13px; }
+    .profile-thought { margin: 17px 0 0; padding: 12px 14px; border-radius: 13px; border: 1px solid rgba(171, 195, 237, .1); background: rgba(5, 11, 24, .38); color: #d6def0; font-size: 13px; line-height: 1.5; }
+    .profile-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 15px; }
+    .tag { display: inline-flex; align-items: center; min-height: 27px; padding: 3px 9px; border-radius: 8px; color: #c7d5ee; background: rgba(148, 163, 184, .1); border: 1px solid rgba(148, 163, 184, .13); font-size: 11px; }
+    .profile-bottom { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 19px; padding-top: 16px; border-top: 1px solid rgba(177, 205, 255, .11); }
+    .profile-bottom small { display: block; color: #8291ad; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+    .profile-bottom strong { display: block; margin-top: 2px; color: #dce7fa; font-size: 12px; font-weight: 600; }
+    .discord-mark { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; color: #dfe5ff; background: rgba(88, 101, 242, .2); border: 1px solid rgba(126, 137, 255, .25); font-size: 19px; }
+
+    .section { padding-block: 100px; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 25px; margin-bottom: 32px; }
+    .section-kicker { margin-bottom: 10px; color: var(--cyan); font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+    h2 { margin-bottom: 0; font-family: "Zen Dots", "Space Grotesk", sans-serif; font-size: clamp(28px, 4vw, 43px); font-weight: 400; line-height: 1.2; }
+    .section-sub { max-width: 360px; margin: 0; color: var(--muted); font-size: 14px; }
+
+    .about-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; }
+    .about-card { min-width: 0; min-height: 190px; padding: 24px; border-radius: 22px; }
+    .about-card.role { grid-column: span 3; }
+    .about-card.circle { grid-column: span 4; }
+    .about-card.bsf { grid-column: span 2; }
+    .about-card.note-card { grid-column: span 3; min-height: 0; }
+    .card-index { display: inline-flex; color: #8292b2; font-size: 10px; font-weight: 700; letter-spacing: .16em; }
+    .about-card h3 { margin: 13px 0 15px; font-size: 18px; font-weight: 600; }
+    .pills-list { display: flex; flex-wrap: wrap; gap: 7px; }
+    .pills-list span { padding: 6px 10px; border-radius: 9px; color: #d6e0f5; background: rgba(131, 159, 208, .1); border: 1px solid rgba(167, 190, 230, .1); font-size: 12px; font-weight: 600; }
+    .note-card p { margin: 0; color: #dbe3f4; font-size: 15px; line-height: 1.75; }
+    .note-card .heart { display: block; margin-top: 13px; color: var(--pink); font-size: 22px; }
+
+    .now-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 14px; }
+    .status-panel, .music-panel { min-height: 275px; border-radius: 24px; padding: 26px; }
+    .panel-label { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: #97a7c5; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .live-label { display: inline-flex; align-items: center; gap: 7px; color: #98a7c2; font-size: 10px; letter-spacing: .12em; }
+    .live-label::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #98a7c2; }
+    .live-label.connected { color: #9deec1; }
+    .live-label.connected::before { background: #48dc8a; box-shadow: 0 0 12px #48dc8a; }
+    .status-main { display: flex; align-items: center; gap: 14px; margin-top: 34px; }
+    .status-orb { display: grid; place-items: center; width: 54px; height: 54px; flex: none; border-radius: 18px; color: #dce7ff; background: rgba(88, 101, 242, .18); border: 1px solid rgba(143, 151, 255, .2); font-size: 24px; }
+    .status-main strong { display: block; font-size: 21px; font-weight: 600; }
+    .status-main span { display: block; margin-top: 2px; color: #94a4c1; font-size: 12px; }
+    .connection-copy { margin: 24px 0 0; padding-top: 16px; border-top: 1px solid rgba(177, 205, 255, .1); color: #9eacc6; font-size: 12px; }
+
+    .music-head { display: flex; align-items: center; gap: 10px; color: #c5d0e6; font-size: 12px; font-weight: 700; }
+    .spotify-icon { display: grid; place-items: center; width: 27px; height: 27px; border-radius: 50%; color: #07170f; background: #1ed760; font-size: 16px; font-weight: 700; }
+    .music-content { display: grid; grid-template-columns: 118px minmax(0, 1fr); align-items: center; gap: 22px; margin-top: 25px; }
+    .album-art { width: 118px; aspect-ratio: 1; display: grid; place-items: center; overflow: hidden; border-radius: 15px; background: linear-gradient(140deg, rgba(123, 231, 255, .24), rgba(167, 139, 250, .25), rgba(255, 143, 192, .2)); border: 1px solid rgba(211, 224, 255, .13); box-shadow: 0 12px 28px rgba(0, 0, 0, .28); color: rgba(255,255,255,.75); font-size: 34px; }
+    .album-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .track-eyebrow { margin-bottom: 5px; color: #8999b8; font-size: 10px; letter-spacing: .13em; text-transform: uppercase; }
+    .track-title { margin: 0; overflow: hidden; color: #f4f7ff; font-size: clamp(18px, 2.2vw, 23px); font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+    .track-artist { margin: 4px 0 0; overflow: hidden; color: #9eacc6; font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
+    .track-link { display: inline-flex; margin-top: 12px; color: var(--cyan); font-size: 12px; font-weight: 700; text-decoration: none; }
+    .track-link:hover { text-decoration: underline; }
+    .track-empty { margin-top: 9px; color: #9eacc6; font-size: 12px; }
+    .track-progress { margin-top: 20px; }
+    .progress-rail { height: 4px; overflow: hidden; border-radius: 999px; background: rgba(209, 220, 242, .16); }
+    .progress-fill { width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #7be7ff, #a78bfa); transition: width .5s linear; }
+    .track-times { display: flex; justify-content: space-between; margin-top: 7px; color: #8493b0; font-size: 10px; font-variant-numeric: tabular-nums; }
+
+    .contact { padding-block: 85px 75px; }
+    .contact-card {
+      position: relative; display: flex; align-items: center; justify-content: space-between; gap: 34px;
+      padding: clamp(26px, 5vw, 48px); border-radius: 30px; overflow: hidden;
+      background: linear-gradient(115deg, rgba(26, 40, 75, .92), rgba(30, 23, 65, .85));
+      border: 1px solid rgba(165, 187, 245, .2); box-shadow: var(--shadow);
+    }
+    .contact-card::after { content: "✦"; position: absolute; right: 27%; top: -56px; color: rgba(123, 231, 255, .1); font-size: 190px; pointer-events: none; }
+    .contact-copy { position: relative; z-index: 1; max-width: 590px; }
+    .contact-copy h2 { margin-bottom: 13px; }
+    .contact-copy p { margin-bottom: 0; color: #b7c4dd; font-size: 14px; }
+    .contact-action { position: relative; z-index: 1; flex: none; }
+    .handle { display: flex; align-items: center; gap: 9px; margin-top: 18px; color: #e5edff; font-weight: 700; font-size: 14px; }
+    .handle-icon { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 10px; background: rgba(88, 101, 242, .27); }
+    .footer { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-block: 25px 32px; border-top: 1px solid rgba(177, 205, 255, .1); color: #7f8eaa; font-size: 11px; }
+    .footer a { color: #aebbd4; text-decoration: none; }
+    .footer a:hover { color: var(--cyan); }
+    .toast {
+      position: fixed; z-index: 40; left: 50%; bottom: 24px; transform: translate(-50%, 12px);
+      padding: 11px 17px; border: 1px solid rgba(123, 231, 255, .25); border-radius: 999px;
+      background: rgba(9, 17, 34, .95); color: #effaff; box-shadow: var(--shadow); font-size: 13px;
+      opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease;
+    }
+    .toast.visible { opacity: 1; transform: translate(-50%, 0); }
+
+    .reveal { opacity: 1; transform: none; }
+    .js-motion .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+    .js-motion .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: minmax(0, 1fr) minmax(280px, .84fr); gap: 32px; }
+      .about-card.role, .about-card.circle, .about-card.bsf, .about-card.note-card { grid-column: span 6; }
+    }
+    @media (max-width: 700px) {
+      .wrap { width: min(calc(100% - 34px), var(--content)); }
+      .header { min-height: 72px; }
+      .nav { gap: 15px; }
+      .nav a { font-size: 12px; }
+      .nav a:nth-child(2) { display: none; }
+      .sound-button { width: 38px; height: 38px; }
+      .hero { min-height: auto; grid-template-columns: 1fr; gap: 42px; padding-block: 58px 74px; }
+      .hero-copy { text-align: center; }
+      .hero-copy .eyebrow { margin-inline: auto; }
+      .hero-lede { margin-inline: auto; }
+      .hero-actions, .scroll-cue { justify-content: center; }
+      .scroll-cue { margin-top: 28px; }
+      .profile-card { width: min(100%, 420px); transform: none; }
+      .section { padding-block: 72px; }
+      .section-head { display: block; }
+      .section-sub { margin-top: 14px; }
+      .about-card.role, .about-card.circle, .about-card.bsf, .about-card.note-card { grid-column: span 12; }
+      .about-card { min-height: 0; }
+      .now-grid { grid-template-columns: 1fr; }
+      .status-panel { min-height: 235px; }
+      .music-panel { min-height: 0; }
+      .contact-card { align-items: flex-start; flex-direction: column; }
+      .contact-action { width: 100%; }
+      .contact-action .button { width: 100%; }
+      .footer { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 420px) {
+      .brand { font-size: 12px; }
+      .nav { gap: 11px; }
+      .nav a { font-size: 11px; }
+      .hero { padding-top: 45px; }
+      h1 { font-size: clamp(48px, 15vw, 67px); }
+      .profile-inner { padding-inline: 19px; }
+      .music-content { grid-template-columns: 88px minmax(0, 1fr); gap: 14px; }
+      .album-art { width: 88px; border-radius: 12px; }
+      .track-title { font-size: 17px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .backdrop video { display: none; }
+      .js-motion .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress" id="pageProgress" aria-hidden="true"></div>
+  <div class="backdrop" aria-hidden="true">
+    <video id="backgroundVideo" poster="assets/poster.webp" autoplay muted loop playsinline preload="metadata">
+      <source src="assets/video.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="stars" aria-hidden="true"></div>
+  <div class="ambient" aria-hidden="true"></div>
+  <div class="ambient two" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <header class="header wrap">
+    <a class="brand" href="#top" aria-label="ANNI home"><span class="brand-mark" aria-hidden="true">☄</span><span>ANNI</span></a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#now">Right now</a>
+      <a href="#contact">Say hi</a>
+    </nav>
+    <div class="header-actions">
+      <button class="sound-button" id="soundButton" type="button" aria-label="Turn background video sound on" title="Toggle background sound">♫</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" id="top" aria-labelledby="heroTitle">
+      <div class="hero-copy reveal">
+        <div class="eyebrow">A little corner of the internet</div>
+        <h1 id="heroTitle">HEY, I'M<br>ANNI<span aria-hidden="true">.</span></h1>
+        <p class="hero-lede">Founder, dreamer, and <strong>forever somewhere between dusk and dawn.</strong> Building good things and keeping my favourite people close.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#about">Explore my space <span aria-hidden="true">↘</span></a>
+          <button class="button secondary" id="copyHero" type="button">Copy Discord username <span aria-hidden="true">⧉</span></button>
+        </div>
+        <div class="scroll-cue"><span></span>Scroll to explore</div>
+      </div>
+
+      <aside class="profile-card glass reveal" aria-label="Discord profile preview">
+        <div class="profile-cover"></div>
+        <div class="profile-inner">
+          <div class="profile-status-chip"><span class="status-dot" data-status-dot></span><span data-status>Connecting…</span></div>
+          <img class="profile-avatar" src="assets/avatar.webp" alt="ANNI's illustrated anime-style avatar" width="102" height="102" fetchpriority="high">
+          <div class="profile-name-row"><span class="profile-name" data-name>ANNI</span><span class="clan-tag" id="clanTag">☄</span></div>
+          <p class="profile-user" data-username>@just_simply_another_guy</p>
+          <p class="profile-thought" id="profileThought">Road to straight 1k /Raphael</p>
+          <div class="profile-tags" id="profileTags" aria-label="Profile tags"></div>
+          <div class="profile-bottom">
+            <div><small>Discord presence</small><strong id="presenceCaption">Waiting for live status</strong></div>
+            <span class="discord-mark" aria-hidden="true">◈</span>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section wrap" id="about" aria-labelledby="aboutTitle">
+      <div class="section-head reveal">
+        <div><p class="section-kicker">A little context</p><h2 id="aboutTitle">More than a username.</h2></div>
+        <p class="section-sub">A few things that make this corner of the internet feel like mine.</p>
+      </div>
+      <div class="about-grid" id="aboutGrid"></div>
+    </section>
+
+    <section class="section wrap" id="now" aria-labelledby="nowTitle">
+      <div class="section-head reveal">
+        <div><p class="section-kicker">Live from my corner</p><h2 id="nowTitle">Right now.</h2></div>
+        <p class="section-sub">My Discord presence and Spotify listening activity, when available.</p>
+      </div>
+      <div class="now-grid">
+        <article class="status-panel glass reveal" aria-label="Live Discord status">
+          <div class="panel-label"><span>Discord status</span><span class="live-label" id="connectionBadge">CONNECTING</span></div>
+          <div class="status-main">
+            <span class="status-orb" aria-hidden="true">◈</span>
+            <div><strong id="statusLarge">Connecting…</strong><span id="statusDetail">Checking live presence</span></div>
+          </div>
+          <p class="connection-copy" id="connectionCopy" role="status" aria-live="polite">Connecting to Lanyard…</p>
+        </article>
+
+        <article class="music-panel glass reveal" aria-label="Spotify now playing">
+          <div class="music-head"><span class="spotify-icon" aria-hidden="true">≋</span><span>LISTENING TO</span><span id="musicState" style="margin-left:auto;color:#8f9fbc;font-size:10px;font-weight:500;letter-spacing:.08em">WAITING FOR ACTIVITY</span></div>
+          <div class="music-content">
+            <div class="album-art" id="albumArt" aria-hidden="true">♫</div>
+            <div class="track-info">
+              <p class="track-eyebrow" id="trackEyebrow">Spotify activity</p>
+              <h3 class="track-title" id="trackTitle">Not playing right now</h3>
+              <p class="track-artist" id="trackArtist">When a song starts, it will show up here.</p>
+              <a class="track-link" id="trackLink" target="_blank" rel="noopener noreferrer" hidden>Open in Spotify ↗</a>
+              <p class="track-empty" id="trackEmpty">Live listening activity will appear here.</p>
+            </div>
+          </div>
+          <div class="track-progress" id="trackProgress" hidden>
+            <div class="progress-rail" role="progressbar" id="progressBar" aria-label="Song progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-fill" id="progressFill"></div></div>
+            <div class="track-times"><span id="trackCurrent">0:00</span><span id="trackDuration">0:00</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="contact wrap" id="contact" aria-labelledby="contactTitle">
+      <div class="contact-card reveal">
+        <div class="contact-copy">
+          <p class="section-kicker">The door's open</p>
+          <h2 id="contactTitle">Come say hi.</h2>
+          <p>I'm easiest to reach on Discord. Send a message, say hello, or just hang around.</p>
+          <div class="handle"><span class="handle-icon" aria-hidden="true">◈</span><span data-username>just_simply_another_guy</span></div>
+        </div>
+        <div class="contact-action"><button class="button primary" id="copyContact" type="button">Copy username <span aria-hidden="true">⧉</span></button><div id="socialLinks"></div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <span>© <span id="year"></span> ANNI. Made beneath the same sky.</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+
+  <script>
+    "use strict";
+
+    // Change these values to personalize the page. The Discord ID is public and is used only
+    // to read the presence you have opted to share through Lanyard.
+    const CONFIG = {
+      discordId: "1152256236398592012",
+      displayName: "ANNI",
+      username: "just_simply_another_guy",
+      clanTag: "☄",
+      thought: "Road to straight 1k /Raphael",
+      tagline: "Founder / Raphael",
+      chips: ["🩵", "🐍 3", "🏅"],
+      about: [
+        { number: "01", layout: "role", title: "My role", items: ["Founder", "Raphael"] },
+        { number: "02", layout: "circle", title: "My circle", items: ["Solene", "JAGGU", "AADI", "COINS", "CHAN", "DARK", "KIRITO", "ASH", "LIGHT"] },
+        { number: "03", layout: "bsf", title: "BSF / GF", items: ["𝒱ℰℒ"] },
+        { number: "04", layout: "note-card", title: "A little reminder", description: "We can always restart till I have y’all." }
+      ],
+      // Add only real public links here, for example: { label: "Instagram", href: "https://instagram.com/yourname" }
+      links: []
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const setText = (selector, value) => document.querySelectorAll(selector).forEach((el) => { el.textContent = value; });
+    const validHttpsUrl = (value) => {
+      try { const url = new URL(value); return url.protocol === "https:" ? url.href : null; }
+      catch { return null; }
+    };
+
+    // Populate the static profile content safely with textContent (never inject config as HTML).
+    setText("[data-name]", CONFIG.displayName);
+    setText("[data-username]", CONFIG.username);
+    $("clanTag").textContent = CONFIG.clanTag || "";
+    $("clanTag").hidden = !CONFIG.clanTag;
+    $("profileThought").textContent = CONFIG.thought || "";
+    $("profileThought").hidden = !CONFIG.thought;
+    $("year").textContent = String(new Date().getFullYear());
+
+    CONFIG.chips.forEach((label) => {
+      const chip = document.createElement("span");
+      chip.className = "tag";
+      chip.textContent = label;
+      $("profileTags").append(chip);
+    });
+
+    CONFIG.about.forEach((item) => {
+      const card = document.createElement("article");
+      card.className = `about-card glass reveal ${item.layout || ""}`;
+      const index = document.createElement("span");
+      index.className = "card-index";
+      index.textContent = item.number || "✦";
+      const heading = document.createElement("h3");
+      heading.textContent = item.title || "About";
+      card.append(index, heading);
+
+      if (Array.isArray(item.items) && item.items.length) {
+        const list = document.createElement("div");
+        list.className = "pills-list";
+        item.items.forEach((value) => {
+          const pill = document.createElement("span");
+          pill.textContent = value;
+          list.append(pill);
+        });
+        card.append(list);
+      }
+      if (item.description) {
+        const description = document.createElement("p");
+        description.textContent = item.description;
+        const heart = document.createElement("span");
+        heart.className = "heart";
+        heart.setAttribute("aria-hidden", "true");
+        heart.textContent = "♥";
+        card.append(description, heart);
+      }
+      $("aboutGrid").append(card);
+    });
+
+    CONFIG.links.forEach((item) => {
+      const href = validHttpsUrl(item.href);
+      if (!href || !item.label) return;
+      const link = document.createElement("a");
+      link.className = "button secondary";
+      link.href = href;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = `${item.label} ↗`;
+      $("socialLinks").append(link);
+    });
+
+    let toastTimer;
+    function showToast(message) {
+      const toast = $("toast");
+      toast.textContent = message;
+      toast.classList.add("visible");
+      window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => toast.classList.remove("visible"), 2200);
+    }
+
+    async function copyUsername() {
+      let copied = false;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(CONFIG.username);
+          copied = true;
+        }
+      } catch (_) { /* use the fallback below */ }
+
+      if (!copied) {
+        const field = document.createElement("textarea");
+        field.value = CONFIG.username;
+        field.setAttribute("readonly", "");
+        field.style.position = "fixed";
+        field.style.opacity = "0";
+        document.body.append(field);
+        field.select();
+        try { copied = document.execCommand("copy"); } catch (_) { copied = false; }
+        field.remove();
+      }
+      showToast(copied ? `Copied ${CONFIG.username}` : `Username: ${CONFIG.username}`);
+    }
+    ["copyHero", "copyContact"].forEach((id) => $(id).addEventListener("click", copyUsername));
+
+    // One video element is used for the whole page (rather than decoding the same movie twice).
+    const backgroundVideo = $("backgroundVideo");
+    const soundButton = $("soundButton");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const saveData = Boolean(navigator.connection && navigator.connection.saveData);
+    if (reducedMotion || saveData) {
+      backgroundVideo.pause();
+      backgroundVideo.removeAttribute("autoplay");
+    } else {
+      backgroundVideo.play().catch(() => { /* the poster remains as the visual fallback */ });
+    }
+    soundButton.addEventListener("click", async () => {
+      if (backgroundVideo.paused) {
+        try { await backgroundVideo.play(); } catch (_) { showToast("Background video could not start here."); return; }
+      }
+      backgroundVideo.muted = !backgroundVideo.muted;
+      soundButton.textContent = backgroundVideo.muted ? "♫" : "♪";
+      soundButton.setAttribute("aria-label", backgroundVideo.muted ? "Turn background video sound on" : "Mute background video");
+      showToast(backgroundVideo.muted ? "Background sound muted" : "Background sound on");
+    });
+
+    // Lanyard live Discord status and Spotify activity.
+    const STATUS_LABELS = {
+      online: "Online",
+      idle: "Idle",
+      dnd: "Do Not Disturb",
+      offline: "Offline"
+    };
+    let socket = null;
+    let heartbeatTimer = null;
+    let reconnectTimer = null;
+    let reconnectAttempt = 0;
+    let songTimer = null;
+    let currentSpotify = null;
+    let manuallyClosed = false;
+
+    function setConnectionBadge(label, connected = false) {
+      const badge = $("connectionBadge");
+      badge.textContent = label;
+      badge.classList.toggle("connected", connected);
+    }
+
+    function setPendingStatus(label = "Connecting…") {
+      document.querySelectorAll("[data-status]").forEach((el) => { el.textContent = label; });
+      document.querySelectorAll("[data-status-dot]").forEach((el) => { el.className = "status-dot"; });
+      $("statusLarge").textContent = label;
+      $("statusDetail").textContent = "Waiting for Discord presence";
+      $("presenceCaption").textContent = label;
+    }
+
+    function setStatus(status) {
+      const normalized = Object.prototype.hasOwnProperty.call(STATUS_LABELS, status) ? status : "offline";
+      document.querySelectorAll("[data-status]").forEach((el) => { el.textContent = STATUS_LABELS[normalized]; });
+      document.querySelectorAll("[data-status-dot]").forEach((el) => {
+        el.className = `status-dot ${normalized}`;
+        el.setAttribute("aria-label", STATUS_LABELS[normalized]);
+      });
+      $("statusLarge").textContent = STATUS_LABELS[normalized];
+      $("statusDetail").textContent = normalized === "dnd" ? "Not accepting interruptions" : `Discord is ${STATUS_LABELS[normalized].toLowerCase()}`;
+      $("presenceCaption").textContent = STATUS_LABELS[normalized];
+    }
+
+    function formatTime(milliseconds) {
+      const totalSeconds = Math.max(0, Math.floor(milliseconds / 1000));
+      return `${Math.floor(totalSeconds / 60)}:${String(totalSeconds % 60).padStart(2, "0")}`;
+    }
+
+    function updateTrackProgress() {
+      if (!currentSpotify || !currentSpotify.timestamps) return;
+      const start = Number(currentSpotify.timestamps.start);
+      const end = Number(currentSpotify.timestamps.end);
+      const duration = end - start;
+      if (!Number.isFinite(start) || !Number.isFinite(end) || duration <= 0) return;
+      const elapsed = Math.min(duration, Math.max(0, Date.now() - start));
+      const percentage = Math.max(0, Math.min(100, (elapsed / duration) * 100));
+      $("progressFill").style.width = `${percentage}%`;
+      $("progressBar").setAttribute("aria-valuenow", String(Math.round(percentage)));
+      $("trackCurrent").textContent = formatTime(elapsed);
+      $("trackDuration").textContent = formatTime(duration);
+    }
+
+    function clearTrack() {
+      window.clearInterval(songTimer);
+      currentSpotify = null;
+      $("trackTitle").textContent = "Not playing right now";
+      $("trackArtist").textContent = "When a song starts, it will show up here.";
+      $("trackEyebrow").textContent = "Spotify activity";
+      $("trackEmpty").hidden = false;
+      $("trackLink").hidden = true;
+      $("trackLink").removeAttribute("href");
+      $("trackProgress").hidden = true;
+      $("progressFill").style.width = "0%";
+      $("progressBar").setAttribute("aria-valuenow", "0");
+      $("trackCurrent").textContent = "0:00";
+      $("trackDuration").textContent = "0:00";
+      $("musicState").textContent = "NOT LISTENING";
+      $("albumArt").replaceChildren(document.createTextNode("♫"));
+    }
+
+    function showSpotify(presence) {
+      const active = Boolean(presence && presence.listening_to_spotify && presence.spotify);
+      if (!active) { clearTrack(); return; }
+
+      const track = presence.spotify;
+      currentSpotify = track;
+      $("trackTitle").textContent = track.song || "Unknown track";
+      $("trackArtist").textContent = (track.artist || "Unknown artist").replace(/;/g, ", ");
+      $("trackEyebrow").textContent = track.album || "Spotify activity";
+      $("trackEmpty").hidden = true;
+      $("musicState").textContent = "LIVE LISTENING";
+
+      const artUrl = validHttpsUrl(track.album_art_url || "");
+      if (artUrl) {
+        const image = document.createElement("img");
+        image.src = artUrl;
+        image.alt = "";
+        image.loading = "lazy";
+        image.referrerPolicy = "no-referrer";
+        $("albumArt").replaceChildren(image);
+      } else {
+        $("albumArt").replaceChildren(document.createTextNode("♫"));
+      }
+
+      const trackId = typeof track.track_id === "string" && /^[a-zA-Z0-9]+$/.test(track.track_id) ? track.track_id : "";
+      if (trackId) {
+        $("trackLink").href = `https://open.spotify.com/track/${encodeURIComponent(trackId)}`;
+        $("trackLink").hidden = false;
+      } else {
+        $("trackLink").hidden = true;
+        $("trackLink").removeAttribute("href");
+      }
+
+      const timestamps = track.timestamps;
+      if (timestamps && Number(timestamps.end) > Number(timestamps.start)) {
+        $("trackProgress").hidden = false;
+        updateTrackProgress();
+        window.clearInterval(songTimer);
+        songTimer = window.setInterval(updateTrackProgress, 1000);
+      } else {
+        $("trackProgress").hidden = true;
+        window.clearInterval(songTimer);
+      }
+    }
+
+    function updatePresence(payload) {
+      if (!payload || typeof payload !== "object") return;
+      // Single-ID subscriptions return one presence object; this also tolerates a map response.
+      const presence = payload[CONFIG.discordId] || payload;
+      if (!presence || typeof presence !== "object" || !("discord_status" in presence)) return;
+      setStatus(presence.discord_status);
+      showSpotify(presence);
+      $("presenceCaption").textContent = "Connected · live updates";
+      $("connectionCopy").textContent = "Connected to Lanyard. Your Discord presence will update here automatically.";
+    }
+
+    function stopSocketTimers() {
+      window.clearInterval(heartbeatTimer);
+      heartbeatTimer = null;
+    }
+
+    function scheduleReconnect() {
+      if (manuallyClosed || reconnectTimer) return;
+      const delay = Math.min(30000, 1500 * (2 ** Math.min(reconnectAttempt, 5)));
+      reconnectAttempt += 1;
+      $("connectionCopy").textContent = `Connection interrupted. Reconnecting in ${Math.ceil(delay / 1000)} seconds…`;
+      setConnectionBadge("RECONNECTING");
+      reconnectTimer = window.setTimeout(() => {
+        reconnectTimer = null;
+        connectLanyard();
+      }, delay);
+    }
+
+    function connectLanyard() {
+      if (!CONFIG.discordId || !/^\d{17,20}$/.test(CONFIG.discordId)) {
+        $("connectionCopy").textContent = "Add a valid Discord user ID in CONFIG to enable live status.";
+        setPendingStatus("Not connected");
+        $("statusDetail").textContent = "Discord ID not configured";
+        setConnectionBadge("NOT CONFIGURED");
+        return;
+      }
+
+      stopSocketTimers();
+      $("connectionCopy").textContent = "Connecting to Lanyard…";
+      setPendingStatus("Connecting…");
+      setConnectionBadge("CONNECTING");
+
+      try { socket = new WebSocket("wss://api.lanyard.rest/socket"); }
+      catch (_) { scheduleReconnect(); return; }
+
+      socket.addEventListener("open", () => {
+        $("connectionCopy").textContent = "Socket opened. Waiting for presence data…";
+        setConnectionBadge("WAITING");
+      });
+
+      socket.addEventListener("message", (event) => {
+        let message;
+        try { message = JSON.parse(event.data); } catch (_) { return; }
+        if (!message || typeof message !== "object") return;
+
+        if (message.op === 1 && message.d && Number(message.d.heartbeat_interval) > 0) {
+          reconnectAttempt = 0;
+          const send = (payload) => {
+            if (socket && socket.readyState === WebSocket.OPEN) socket.send(JSON.stringify(payload));
+          };
+          send({ op: 2, d: { subscribe_to_id: CONFIG.discordId } });
+          stopSocketTimers();
+          heartbeatTimer = window.setInterval(() => send({ op: 3 }), Number(message.d.heartbeat_interval));
+          return;
+        }
+
+        if (message.op === 0 && message.d) updatePresence(message.d);
+      });
+
+      socket.addEventListener("error", () => {
+        if (socket && socket.readyState !== WebSocket.CLOSED) socket.close();
+      });
+
+      socket.addEventListener("close", () => {
+        stopSocketTimers();
+        if (!manuallyClosed) scheduleReconnect();
+      });
+    }
+
+    clearTrack();
+    setPendingStatus("Connecting…");
+    connectLanyard();
+
+    // Keep the page's progress indicator cheap: update only while the user scrolls/resizes.
+    let progressFrame = 0;
+    function updatePageProgress() {
+      if (progressFrame) return;
+      progressFrame = window.requestAnimationFrame(() => {
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        const amount = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+        $("pageProgress").style.width = `${Math.min(100, Math.max(0, amount))}%`;
+        progressFrame = 0;
+      });
+    }
+    window.addEventListener("scroll", updatePageProgress, { passive: true });
+    window.addEventListener("resize", updatePageProgress);
+    updatePageProgress();
+
+    // Subtle entrance animation, with a fully visible fallback if IntersectionObserver is unavailable.
+    if (!reducedMotion && "IntersectionObserver" in window) {
+      document.documentElement.classList.add("js-motion");
+      const observer = new IntersectionObserver((entries, currentObserver) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            currentObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        window.clearInterval(songTimer);
+      } else if (currentSpotify && currentSpotify.timestamps) {
+        updateTrackProgress();
+        songTimer = window.setInterval(updateTrackProgress, 1000);
+      }
+    });
+  </script>
+</body>
+</html>
